@@ -1525,9 +1525,9 @@ checksum = "462f0acf7e70698e2a2022d03f9c8eefe46cac52370d3d2ce29a25e458ec4be9"
 
 [[package]]
 name = "nvim-rpc-ui"
-version = "0.1.7"
+version = "0.1.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d62cf2b638bff076ba2ae474f361ad59ee4e65e75ef327170d7652e1ce4ed998"
+checksum = "21526dd34451af415236583acc5870217abef29a3a6e57091a5147f6410f5367"
 dependencies = [
  "nvim-rpc",
  "nvim-rpc-plugin",
