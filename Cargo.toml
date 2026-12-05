@@ -72,8 +72,8 @@ openrussh-client = { version = "0.4.6", optional = true, default-features = fals
 russh-sftp = { version = "2.4", optional = true }
 hyper = { version = "1", optional = true, features = ["server", "http1", "http2"] }
 hyper-util = { version = "0.1", optional = true, features = ["tokio"] }
-tokio-rustls = { version = "0.26", optional = true, default-features = false, features = ["ring", "tls12"] }
-rcgen = { version = "0.14", optional = true }
+tokio-rustls = { version = "0.26", optional = true, default-features = false, features = ["aws-lc-rs", "tls12"] }
+rcgen = { version = "0.14", optional = true, default-features = false, features = ["aws_lc_rs", "pem"] }
 
 [dev-dependencies]
 tokio = { version = "1", features = ["rt-multi-thread"] }

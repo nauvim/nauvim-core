@@ -332,13 +332,13 @@ fn tls_acceptor(http2: bool) -> Result<TlsAcceptor, String> {
     use rcgen::generate_simple_self_signed;
 
     use tokio_rustls::rustls::ServerConfig;
-    use tokio_rustls::rustls::crypto::ring;
+    use tokio_rustls::rustls::crypto::aws_lc_rs;
     use tokio_rustls::rustls::pki_types::PrivatePkcs8KeyDer;
 
     let cert = generate_simple_self_signed(vec!["localhost".to_owned(), "127.0.0.1".to_owned()])
         .map_err(|e| format!("Generate HTTP certificate: {e}"))?;
     let key = PrivatePkcs8KeyDer::from(cert.signing_key.serialize_der());
-    let provider = ring::default_provider();
+    let provider = aws_lc_rs::default_provider();
     let mut config = ServerConfig::builder_with_provider(Arc::new(provider))
         .with_safe_default_protocol_versions()
         .map_err(|e| e.to_string())?
@@ -839,10 +839,10 @@ mod tests {
     ) -> tokio_rustls::client::TlsStream<TcpStream> {
         use tokio_rustls::{
             TlsConnector,
-            rustls::{ClientConfig, crypto::ring, pki_types::ServerName},
+            rustls::{ClientConfig, crypto::aws_lc_rs, pki_types::ServerName},
         };
 
-        let provider = ring::default_provider();
+        let provider = aws_lc_rs::default_provider();
         let verifier = LoopbackCertificate(provider.signature_verification_algorithms);
         let mut config = ClientConfig::builder_with_provider(Arc::new(provider))
             .with_safe_default_protocol_versions()
